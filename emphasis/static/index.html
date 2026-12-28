@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emphasis Interior | Interior designer in Patna</title>
+<meta name="description" content="Emphasis Interior, interior design studio in Patna, Bihar.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--c:#202322;--i:#eee9df;--g:#c9ad7c}*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}body{background:var(--c);color:var(--i);font:300 17px/1.7 Jost,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.15}h2{font-size:clamp(2rem,5vw,3.6rem);margin-bottom:2rem}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:1.2rem 6vw;z-index:5;background:linear-gradient(#202322,transparent)}
+a{color:inherit;text-decoration:none;margin-left:1rem}nav b{font:1.2rem Marcellus}
+section{padding:6rem 6vw}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.bg{position:absolute;inset:-8%;background:radial-gradient(circle at 70% 30%,#8a7452,transparent 45%),linear-gradient(115deg,#202322 40%,#4b4a40);animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.15)}}
+.hero>*:not(.bg){position:relative}h1{font-size:clamp(2.6rem,9vw,7.5rem)}h1 span{display:inline-block;margin-right:.25em}
+.btn{display:inline-block;background:var(--g);color:var(--c);border:0;padding:.85rem 1.8rem;font:500 1rem Jost;cursor:pointer;margin-top:2rem;align-self:flex-start}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;color:var(--i);font:inherit;margin:0 1.2rem 1.5rem 0;cursor:pointer}
+.filters .on{border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.5rem}
+.card{height:62vh;min-height:320px;border:0;cursor:pointer;color:var(--i);text-align:left;padding:1.5rem;display:flex;align-items:flex-end;font:1.6rem Marcellus;background:linear-gradient(var(--a),#6f6650,#2c302e);transition:filter .5s,transform .5s}
+.card:hover{filter:brightness(1.2);transform:scale(1.015)}
+.light{background:var(--i);color:var(--c)}
+details{border-top:1px solid #20232255;padding:1.2rem 0}summary{font:1.7rem Marcellus;cursor:pointer}
+form{max-width:560px;display:grid;gap:1rem}input,select{width:100%;background:transparent;border:0;border-bottom:1px solid #8a857a;color:var(--i);padding:.7rem 0;font:inherit}
+option{color:#000}fieldset{border:0;display:none;gap:1rem}fieldset.on{display:grid;animation:in .5s}@keyframes in{from{opacity:0;transform:translateX(30px)}}
+progress{width:100%;height:3px;accent-color:var(--g)}label.ck{display:flex;gap:.7rem}label.ck input{width:auto}
+dialog{margin:auto;background:var(--c);color:var(--i);border:1px solid var(--g);padding:2rem;max-width:520px;width:92%}
+#intro{position:fixed;inset:0;background:var(--c);z-index:9;display:grid;place-content:center;text-align:center;font:2rem Marcellus;animation:out .6s 1.8s forwards;cursor:pointer}
+#intro i{height:1px;background:var(--g);animation:line 1.4s forwards}@keyframes line{from{width:0}to{width:100%}}@keyframes out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}#intro{display:none}}
+</style></head><body>
+<div id="intro" onclick="this.remove()">Emphasis Interior<i></i></div>
+<nav><b>Emphasis Interior</b><div><a href="#work">Projects</a><a href="#contact">Contact</a></div></nav>
+<section class="hero"><div class="bg"></div>
+<h1><span>Spaces</span><span>that</span><span>inspire.</span><br><span>Designs</span><span>that</span><span>last.</span></h1>
+<p>Interior design studio in Patna, Bihar.</p><a class="btn" style="margin-left:0" href="#contact">Book a consultation</a></section>
+<section id="work"><h2>Selected spaces</h2><div class="filters"></div><div class="grid"></div></section>
+<section class="light"><h2>What we design</h2>
+<details open><summary>Residential interiors</summary><p>Living rooms, bedrooms and complete homes.</p></details>
+<details><summary>Modular kitchens</summary><p>Layouts, storage and finishes planned around how you cook.</p></details>
+<details><summary>Offices and commercial</summary><p>Workspaces, shops and reception areas.</p></details></section>
+<section id="contact"><h2>Book a consultation</h2>
+<form id="f"><progress max="3" value="1"></progress>
+<fieldset class="on"><select name="property" required><option value="">Project type</option><option>Home</option><option>Kitchen</option><option>Office</option><option>Shop</option></select>
+<select name="budget" required><option value="">Budget</option><option>Under 3 lakh</option><option>3 to 8 lakh</option><option>8 to 15 lakh</option><option>Above 15 lakh</option></select></fieldset>
+<fieldset><input name="locality" placeholder="Locality in Patna" required></fieldset>
+<fieldset><input name="name" placeholder="Your name" required minlength="2"><input name="phone" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" inputmode="numeric"><input name="email" type="email" placeholder="Email (optional)">
+<label class="ck"><input type="checkbox" name="consent" required><span>Emphasis Interior may contact me and keep these details and the projects I view. I can ask for deletion at any time.</span></label></fieldset>
+<button class="btn">Continue</button><p id="msg" role="status"></p></form></section>
+<dialog id="d"><h3></h3><div></div><button class="btn">Close</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+if(sessionStorage.seen)$('#intro').remove();sessionStorage.seen=1;
+const P=[[1,'Residential','Living room'],[2,'Kitchen','Modular kitchen'],[3,'Bedroom','Master bedroom'],[4,'Office','Studio office']];
+P.forEach(([id,cat,t],i)=>{const b=document.createElement('button');b.className='card';b.dataset.c=cat;b.style.setProperty('--a',(130+i*35)+'deg');b.textContent=t+' (sample)';b.onclick=()=>view(id,t);$('.grid').append(b)});
+['All',...P.map(p=>p[1])].forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(!i)b.className='on';b.onclick=()=>{$$('.filters button').forEach(x=>x.classList.toggle('on',x==b));$$('.card').forEach(x=>x.hidden=c!='All'&&x.dataset.c!=c);window.ScrollTrigger&&ScrollTrigger.refresh()};$('.filters').append(b)});
+$$('.card').forEach(c=>new MutationObserver(()=>c.style.display=c.hidden?'none':'flex').observe(c,{attributes:true,attributeFilter:['hidden']}));
+async function view(id,t){const r=await fetch('/api/projects/'+id,{headers:{'X-Token':localStorage.token||''}});
+if(!r.ok){$('#msg').textContent='Share your details to view full project information.';$('#contact').scrollIntoView();return}
+const d=await r.json();$('#d h3').textContent=t;$('#d div').replaceChildren(...Object.values(d).map(v=>Object.assign(document.createElement('p'),{textContent:v})));$('#d').showModal()}
+$('#d button').onclick=()=>$('#d').close();
+let step=0;const sets=$$('fieldset'),f=$('#f');
+f.noValidate=true;
+f.onsubmit=async e=>{e.preventDefault();if(![...sets[step].querySelectorAll('input,select')].every(x=>x.reportValidity()))return;
+if(step<2){sets[step].classList.remove('on');sets[++step].classList.add('on');$('progress').value=step+1;if(step==2)f.querySelector('.btn').textContent='Book consultation';return}
+const body=Object.fromEntries(new FormData(f));body.consent=true;body.source=new URLSearchParams(location.search).get('utm_source')||'direct';
+try{const r=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;
+const d=await r.json();localStorage.token=d.token;$('#msg').textContent='Request received. Your reference is '+d.ref+'. You can now open the projects.'}
+catch{$('#msg').textContent='Could not send. Check your details and try again.'}};
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+gsap.from('h1 span',{yPercent:60,opacity:0,stagger:.12,duration:1,delay:$('#intro')?1.8:0});
+gsap.to('.bg',{yPercent:15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+$$('.card').forEach(c=>gsap.from(c,{clipPath:'inset(100% 0 0 0)',duration:1.1,ease:'power3.out',clearProps:'clipPath',scrollTrigger:{trigger:c,start:'top 85%'}}));
+$$('.btn').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.x-r.width/2)*.2,y:(e.clientY-r.y-r.height/2)*.3})};b.onmouseleave=()=>gsap.to(b,{x:0,y:0})})}
+</script></body></html>

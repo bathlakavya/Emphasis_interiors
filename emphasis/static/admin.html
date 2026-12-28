@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leads</title>
+<style>body{font:15px sans-serif;padding:1rem}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px}div{overflow-x:auto}</style>
+<h2>Leads</h2><input id="k" type="password" placeholder="Admin key"> <button id="go">Load</button> <button id="ex">Export CSV</button><p id="m"></p><div><table id="t"></table></div>
+<script>
+const S=['New','Contacted','Site Visit','Won','Lost'],h=()=>({'X-Admin-Key':k.value});
+async function load(){const r=await fetch('/api/admin/leads',{headers:h()});if(!r.ok){m.textContent='Wrong key';return}
+const d=await r.json();m.textContent=d.length+' leads';t.replaceChildren();if(!d.length)return;
+const head=t.insertRow();Object.keys(d[0]).concat('delete').forEach(x=>head.insertCell().textContent=x);
+d.forEach(l=>{const row=t.insertRow();Object.entries(l).forEach(([n,v])=>{const c=row.insertCell();
+if(n=='status'){const s=document.createElement('select');S.forEach(x=>s.add(new Option(x,x,false,x==v)));s.onchange=()=>fetch(`/api/admin/leads/${l.id}/status/${s.value}`,{method:'POST',headers:h()});c.append(s)}
+else if(n=='phone'){c.append(Object.assign(document.createElement('a'),{href:'https://wa.me/91'+v,textContent:v}))}else c.textContent=v});
+const b=document.createElement('button');b.textContent='Delete';b.onclick=async()=>{if(confirm('Delete this lead?')){await fetch('/api/admin/leads/'+l.id,{method:'DELETE',headers:h()});load()}};row.insertCell().append(b)})}
+go.onclick=load;
+ex.onclick=async()=>{const r=await fetch('/api/admin/export',{headers:h()});if(!r.ok)return;const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='leads.csv';a.click()};
+</script>
